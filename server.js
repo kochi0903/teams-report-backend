@@ -5,12 +5,7 @@ const connectDB = require('./config/database');
 
 // Import routes
 const authRoutes = require('./routes/auth');
-// const userRoutes = require('./routes/users');
-// const batchRoutes = require('./routes/batches');
-// const attendanceRoutes = require('./routes/attendance');
-// const timetableRoutes = require('./routes/timetable');
-// const scoreRoutes = require('./routes/scores');
-
+const userRoutes = require('./routes/users');
 // Load environment variables
 dotenv.config();
 
@@ -24,11 +19,7 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 app.use('/api/auth', authRoutes);
-// app.use('/api/users', userRoutes);
-// app.use('/api/batches', batchRoutes);
-// app.use('/api/attendance', attendanceRoutes);
-// app.use('/api/timetable', timetableRoutes);
-// app.use('/api/scores', scoreRoutes);
+app.use('/api/users', userRoutes);
 
 // Health check route
 app.get('/api', (req, res) => {
