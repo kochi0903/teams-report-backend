@@ -104,7 +104,7 @@ router.post(
 		body('first_name').optional().isString(),
 		body('last_name').optional().isString(),
 		body('phone').optional().isMobilePhone().withMessage('Invalid phone number'),
-		body('role').optional().isIn(['customer', 'vendor', 'admin', 'accountant'])
+		body('role').optional().isIn(['trainer', 'ta', 'teamLeader', 'manager'])
 	],
 	signup
 )

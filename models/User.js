@@ -63,7 +63,7 @@ const userSchema = new Schema({
     first_name: { type: String },
     last_name: { type: String },
     phone: { type: String },
-    role: { type: String, enum: ['trainer', 'ta', 'teamLeader', 'manager'], default: 'ta' },
+    role: { type: String, enum: ['trainer', 'ta', 'teamLeader', 'manager'], default: 'trainer' },
     // Reference to Team Leader (for trainers and TAs)
     team_leader_id: { type: mongoose.Schema.Types.ObjectId, ref: 'User' },
     // Reference to Manager (for Team Leaders)

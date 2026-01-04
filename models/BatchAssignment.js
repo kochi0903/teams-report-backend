@@ -6,7 +6,7 @@ const BatchAssignmentSchema = new mongoose.Schema({
   role: { type: String, enum: ['trainer', 'ta'], required: true },
   assigned_date: { type: Date, default: Date.now },
   end_date: { type: Date },
-  status: { type: String, enum: ['active', 'completed', 'replaced'], default: 'active' },
+  status: { type: String, enum: ['pending_approval', 'active', 'completed', 'replaced', 'rejected'], default: 'pending_approval' },
   notes: { type: String }
 }, { timestamps: true })
 
