@@ -1,6 +1,6 @@
 import express from 'express'
 import { body } from 'express-validator'
-import { getProfile, updateProfile, getAllUsers, getUserById, updateUserRole, deactivateUser, activateUser } from '../controllers/userController.js'
+import { getProfile, updateProfile, getAllUsers, getUserById, updateUserRole, deactivateUser, activateUser, resetUserPassword } from '../controllers/userController.js'
 import auth from '../middleware/auth.js'
 import roleGuard from '../middleware/roleGuard.js'
 
@@ -22,8 +22,8 @@ router.put('/profile',
 router.get('/', auth, roleGuard('manager'), getAllUsers)
 router.get('/:id', auth, roleGuard('manager'), getUserById)
 
-router.put('/:id/role', 
-  auth, 
+router.put('/:id/role',
+  auth,
   roleGuard('manager'),
   [
     body('role').isIn(['trainer', 'ta', 'teamLeader', 'manager']).withMessage('Invalid role'),
@@ -35,5 +35,6 @@ router.put('/:id/role',
 
 router.patch('/:id/deactivate', auth, roleGuard('manager'), deactivateUser)
 router.patch('/:id/activate', auth, roleGuard('manager'), activateUser)
+router.post('/:id/reset-password', auth, roleGuard('manager'), resetUserPassword)
 
 export default router
